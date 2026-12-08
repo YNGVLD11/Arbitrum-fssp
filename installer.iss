@@ -3,7 +3,8 @@
 ; Собственный AppId и AppMutex — полностью независим от основного Арбитрума.
 
 #define MyAppName "Arbitrum: Приставы"
-#define MyAppVersion "1.0.0"
+#define MyAppShortcutName "Arbitrum Приставы"
+#define MyAppVersion "1.0.1"
 #define MyAppPublisher "YNGVLD11"
 #define MyAppURL "https://github.com/YNGVLD11/Arbitrum-fssp"
 #define MyAppExeName "ArbitrumFSSP.exe"
@@ -48,9 +49,13 @@ Name: "{userappdata}\ArbitrumFSSP\data"
 [Files]
 Source: "{#MyAppSourceDir}\*"; DestDir: "{app}"; Flags: ignoreversion recursesubdirs createallsubdirs
 
+[InstallDelete]
+Type: files; Name: "{autodesktop}\Arbitrum"
+Type: files; Name: "{autoprograms}\Arbitrum"
+
 [Icons]
-Name: "{autoprograms}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"
-Name: "{autodesktop}\{#MyAppName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
+Name: "{autoprograms}\{#MyAppShortcutName}"; Filename: "{app}\{#MyAppExeName}"
+Name: "{autodesktop}\{#MyAppShortcutName}"; Filename: "{app}\{#MyAppExeName}"; Tasks: desktopicon
 
 [Run]
 Filename: "{app}\{#MyAppExeName}"; Description: "{cm:LaunchProgram,{#StringChange(MyAppName, '&', '&&')}}"; Flags: nowait postinstall
