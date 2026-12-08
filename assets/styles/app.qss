@@ -1,0 +1,515 @@
+/* Arbitrum: Приставы — Unified Theme QSS (6px radius matching Arbitrum) */
+
+QWidget {
+    font-family: "Inter", "Segoe UI", sans-serif;
+    font-size: 13px;
+    color: {{text}};
+}
+
+QMainWindow, QDialog {
+    background-color: {{window_bg}};
+}
+
+/* Header */
+QFrame#appHeader {
+    background-color: {{header_bg}};
+    border-bottom: 1px solid {{border_soft}};
+}
+
+QLabel#brandTitle {
+    font-size: 16px;
+    font-weight: 700;
+    color: {{accent_text}};
+}
+
+QFrame#navContainer {
+    background-color: {{card_alt}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+    padding: 3px;
+}
+
+QPushButton#navTab {
+    background-color: transparent;
+    color: {{text_muted}};
+    border: none;
+    border-radius: 5px;
+    padding: 0px 16px;
+    min-height: 28px;
+    max-height: 28px;
+    font-weight: 600;
+    font-size: 13px;
+}
+
+QPushButton#navTab:hover {
+    color: {{text}};
+    background-color: {{hover_bg}};
+}
+
+QPushButton#navTab[active="true"] {
+    background-color: {{accent}};
+    color: {{text_on_accent}};
+}
+
+QPushButton#headerIconBtn {
+    background-color: {{card_alt}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+    padding: 0px;
+    min-width: 30px;
+    max-width: 30px;
+    min-height: 30px;
+    max-height: 30px;
+}
+
+QPushButton#headerIconBtn:hover {
+    background-color: {{hover_bg}};
+    border-color: {{border}};
+}
+
+/* Warning banner (DB missing) */
+QFrame#dbBanner {
+    background-color: {{warning_bg}};
+    border: 1px solid {{warning_border}};
+    border-radius: 6px;
+}
+
+QLabel#dbBannerText {
+    color: {{warning}};
+    font-weight: 600;
+}
+
+/* Main Column Cards */
+QFrame#columnCard {
+    background-color: {{card_bg}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+}
+
+QLabel#columnTitle {
+    font-size: 15px;
+    font-weight: 700;
+    color: {{text}};
+}
+
+QLabel#sectionLabel {
+    font-size: 13px;
+    font-weight: 600;
+    color: {{text}};
+}
+
+QLabel#mutedLabel {
+    color: {{text_muted}};
+    font-size: 12px;
+}
+
+/* Debtor Summary Card */
+QFrame#infoBox {
+    background-color: {{card_alt}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+}
+
+QLabel#caseHeadline {
+    font-size: 14px;
+    font-weight: 700;
+    color: {{text}};
+}
+
+QLabel#fieldKey {
+    color: {{text_muted}};
+    font-size: 11px;
+}
+
+QLabel#fieldVal {
+    color: {{text}};
+    font-size: 13px;
+    font-weight: 600;
+}
+
+QLabel#fieldMissing {
+    color: {{warning}};
+    font-size: 12px;
+    font-weight: 600;
+}
+
+/* OSP Accordion Card */
+QFrame#ospCard {
+    background-color: {{card_bg}};
+    border: 1px solid {{border}};
+    border-radius: 6px;
+}
+
+QFrame#ospHeader {
+    background-color: {{accent_soft}};
+    border-top-left-radius: 5px;
+    border-top-right-radius: 5px;
+    border-bottom: 1px solid {{border_soft}};
+}
+
+QFrame#ospHeader[collapsed="true"] {
+    border-radius: 5px;
+    border-bottom: none;
+}
+
+QLabel#ospName {
+    font-size: 13.5px;
+    font-weight: 700;
+    color: {{text}};
+}
+
+QLabel#ospAddr {
+    font-size: 11.5px;
+    color: {{text_muted}};
+}
+
+/* IP Row */
+QFrame#ipRow {
+    background-color: {{card_bg}};
+    border-bottom: 1px solid {{border_soft}};
+}
+
+QFrame#ipRow:hover {
+    background-color: {{card_alt}};
+}
+
+QLabel#ipTitle {
+    font-weight: 600;
+    font-size: 12.5px;
+    color: {{text}};
+}
+
+QLabel#ipSub {
+    font-size: 12px;
+    color: {{text_muted}};
+}
+
+QLabel#ipWarnHint {
+    font-size: 11px;
+    color: {{danger}};
+    font-weight: 500;
+}
+
+/* Status Badges */
+QLabel#statusBadge {
+    border-radius: 3px;
+    padding: 1px 7px;
+    font-size: 11px;
+    font-weight: 600;
+    min-width: 96px;
+    max-height: 22px;
+}
+
+QLabel#statusBadge[kind="active"] {
+    background-color: {{success_bg}};
+    color: {{success}};
+    border: 1px solid {{success_border}};
+}
+
+QLabel#statusBadge[kind="fee"] {
+    background-color: {{warning_bg}};
+    color: {{warning}};
+    border: 1px solid {{warning_border}};
+}
+
+QLabel#statusBadge[kind="ended"] {
+    background-color: {{neutral_bg}};
+    color: {{neutral}};
+    border: 1px solid {{neutral_border}};
+}
+
+QLabel#statusBadge[kind="danger"] {
+    background-color: {{danger_bg}};
+    color: {{danger}};
+    border: 1px solid {{danger_border}};
+}
+
+QLabel#soonBadge {
+    background-color: {{neutral_bg}};
+    color: {{text_muted}};
+    border: 1px solid {{neutral_border}};
+    border-radius: 4px;
+    padding: 2px 7px;
+    font-size: 10.5px;
+    font-weight: 600;
+}
+
+/* Document Type Radio Cards */
+QFrame#docTypeCard {
+    background-color: {{card_bg}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+}
+
+QFrame#docTypeCard:hover {
+    border-color: {{border_strong}};
+    background-color: {{card_alt}};
+}
+
+QFrame#docTypeCard[selected="true"] {
+    background-color: {{accent_soft}};
+    border: 1.5px solid {{accent}};
+}
+
+/* Buttons (uniform 34px height across the app) */
+QPushButton {
+    background-color: {{btn_bg}};
+    color: {{text}};
+    border: 1px solid {{btn_border}};
+    border-radius: 6px;
+    padding: 0px 14px;
+    min-height: 34px;
+    max-height: 34px;
+    font-weight: 600;
+}
+
+QPushButton:hover {
+    background-color: {{btn_hover}};
+    border-color: {{border_strong}};
+}
+
+QPushButton:disabled {
+    opacity: 0.55;
+    color: {{text_subtle}};
+}
+
+QPushButton#primaryBtn {
+    background-color: {{accent}};
+    color: {{text_on_accent}};
+    border: 1px solid {{accent}};
+    border-radius: 6px;
+    padding: 0px 14px;
+    min-height: 34px;
+    max-height: 34px;
+    font-weight: 700;
+}
+
+QPushButton#primaryBtn:hover {
+    background-color: {{accent_hover}};
+    border-color: {{accent_hover}};
+}
+
+QPushButton#primaryBtn:pressed {
+    background-color: {{accent_pressed}};
+}
+
+QPushButton#primaryBtn:disabled {
+    background-color: {{border}};
+    border-color: {{border}};
+    color: {{text_muted}};
+}
+
+QPushButton#secondaryBtn {
+    background-color: {{card_bg}};
+    color: {{text}};
+    border: 1px solid {{border}};
+    border-radius: 6px;
+    padding: 0px 14px;
+    min-height: 34px;
+    max-height: 34px;
+    font-weight: 600;
+}
+
+QPushButton#secondaryBtn:hover {
+    background-color: {{hover_bg}};
+    border-color: {{accent}};
+}
+
+QPushButton#tableBtn {
+    background-color: {{card_bg}};
+    color: {{text}};
+    border: 1px solid {{border}};
+    border-radius: 6px;
+    padding: 0px 10px;
+    min-height: 26px;
+    max-height: 26px;
+    font-size: 12px;
+    font-weight: 600;
+}
+
+QPushButton#tableBtn:hover {
+    background-color: {{hover_bg}};
+    border-color: {{accent}};
+}
+
+QPushButton#ghostIconBtn {
+    background-color: transparent;
+    border: none;
+    border-radius: 6px;
+    padding: 0px;
+    min-height: 24px;
+    max-height: 26px;
+}
+
+QPushButton#ghostIconBtn:hover {
+    background-color: {{hover_bg}};
+}
+
+QPushButton#ospToggleBtn {
+    background-color: transparent;
+    border: none;
+    border-radius: 5px;
+    padding: 0px;
+    min-height: 24px;
+    max-height: 24px;
+    color: {{text_muted}};
+    font-size: 11px;
+}
+
+QPushButton#ospToggleBtn:hover {
+    background-color: {{hover_bg}};
+    color: {{text}};
+}
+
+QPushButton#dangerBtn {
+    background-color: {{danger_bg}};
+    color: {{danger}};
+    border: 1px solid {{danger_border}};
+    border-radius: 6px;
+    padding: 0px 14px;
+    min-height: 34px;
+    max-height: 34px;
+    font-weight: 600;
+}
+
+QPushButton#dangerBtn:hover {
+    border-color: {{danger}};
+}
+
+/* Inputs */
+QLineEdit, QComboBox, QTextEdit, QPlainTextEdit, QDateEdit {
+    background-color: {{input_bg}};
+    color: {{text}};
+    border: 1px solid {{border}};
+    border-radius: 6px;
+    padding: 6px 10px;
+}
+
+QLineEdit:focus, QComboBox:focus, QTextEdit:focus, QPlainTextEdit:focus {
+    border: 1.5px solid {{accent}};
+    background-color: {{card_bg}};
+}
+
+QComboBox::drop-down {
+    border: none;
+    width: 24px;
+}
+
+QComboBox QAbstractItemView {
+    background-color: {{card_bg}};
+    color: {{text}};
+    border: 1px solid {{border}};
+    border-radius: 6px;
+    selection-background-color: {{accent_soft}};
+    selection-color: {{text}};
+    outline: none;
+}
+
+QCheckBox, QRadioButton {
+    spacing: 8px;
+    color: {{text}};
+}
+
+/* Tables & Lists (fix black background) */
+QTableWidget, QListWidget {
+    background-color: {{card_bg}};
+    alternate-background-color: {{card_alt}};
+    color: {{text}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+    gridline-color: {{border_soft}};
+    selection-background-color: {{accent_soft}};
+    selection-color: {{text}};
+    outline: none;
+}
+
+QTableWidget::item, QListWidget::item {
+    background-color: transparent;
+    color: {{text}};
+    padding: 4px 6px;
+}
+
+QTableWidget::item:selected, QListWidget::item:selected {
+    background-color: {{accent_soft}};
+    color: {{text}};
+}
+
+QHeaderView::section {
+    background-color: {{card_alt}};
+    color: {{text_muted}};
+    border: none;
+    border-bottom: 1px solid {{border}};
+    padding: 8px 10px;
+    font-weight: 600;
+    font-size: 12px;
+}
+
+QTableCornerButton::section {
+    background-color: {{card_alt}};
+    border: none;
+    border-bottom: 1px solid {{border}};
+    border-right: 1px solid {{border_soft}};
+}
+
+QSplitter::handle {
+    background-color: transparent;
+}
+
+/* ScrollAreas & Viewports (fix black background) */
+QScrollArea {
+    background-color: {{card_bg}};
+    border: none;
+}
+
+QScrollArea > QWidget > QWidget,
+QWidget#scrollContainer {
+    background-color: {{card_bg}};
+}
+
+QScrollArea#previewScroll,
+QScrollArea#previewScroll > QWidget > QWidget,
+QWidget#previewContainer {
+    background-color: {{window_bg}};
+}
+
+QScrollBar:vertical {
+    background: {{scrollbar_track}};
+    width: 8px;
+    margin: 2px;
+    border-radius: 4px;
+}
+
+QScrollBar::handle:vertical {
+    background: {{scrollbar_handle}};
+    border-radius: 4px;
+    min-height: 24px;
+}
+
+QScrollBar::add-line:vertical, QScrollBar::sub-line:vertical {
+    height: 0px;
+}
+
+QTabWidget::pane {
+    background-color: {{card_bg}};
+    border: 1px solid {{border_soft}};
+    border-radius: 6px;
+    padding: 8px;
+}
+
+QTabBar::tab {
+    background-color: {{card_alt}};
+    color: {{text_muted}};
+    border: 1px solid {{border_soft}};
+    border-bottom: none;
+    border-top-left-radius: 6px;
+    border-top-right-radius: 6px;
+    padding: 8px 16px;
+    margin-right: 4px;
+    font-weight: 600;
+}
+
+QTabBar::tab:selected {
+    background-color: {{accent}};
+    color: {{text_on_accent}};
+    border-color: {{accent}};
+}
