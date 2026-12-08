@@ -219,7 +219,8 @@ def get_palette(theme_id: str) -> Dict[str, str]:
 
 
 def build_qss(theme_id: str) -> str:
-    palette = get_palette(theme_id)
+    palette = dict(get_palette(theme_id))
+    palette["arrow_down_icon"] = get_asset_path("icons", "arrow_down_dark.png").replace("\\", "/")
     qss_path = get_asset_path("styles", "app.qss")
     with open(qss_path, "r", encoding="utf-8") as fh:
         template = fh.read()

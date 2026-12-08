@@ -19,7 +19,7 @@ from core.logging_setup import get_logger
 
 logger = get_logger(__name__)
 
-CURRENT_VERSION = "v1.0.1"
+CURRENT_VERSION = "v1.0.2"
 GITHUB_REPO = "YNGVLD11/Arbitrum-fssp"
 LATEST_RELEASE_WEB_URL = f"https://github.com/{GITHUB_REPO}/releases/latest"
 API_URL = f"https://api.github.com/repos/{GITHUB_REPO}/releases/latest"

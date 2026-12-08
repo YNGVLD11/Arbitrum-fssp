@@ -7,7 +7,7 @@ from collections import defaultdict
 from datetime import datetime
 from typing import Any, Dict, List, Optional, Tuple
 
-from PySide6.QtCore import QSize, Qt, QThread, Signal
+from PySide6.QtCore import QSize, Qt, QThread, QTimer, Signal
 from PySide6.QtWidgets import (
     QCheckBox,
     QComboBox,
@@ -129,6 +129,7 @@ class MainWindow(QMainWindow):
         self.last_generated_bundles: List[GeneratedBundle] = []
         self._gen_worker: Optional[_GenerateWorker] = None
         self._db_error: Optional[str] = None
+        self._last_arb_mtime: tuple[int, int] = (0, 0)
 
         self.setWindowTitle("Arbitrum: Приставы")
         self.setWindowIcon(get_app_icon())
@@ -138,6 +139,12 @@ class MainWindow(QMainWindow):
         apply_theme(self.settings.theme)
         self._build_ui()
         self._reload_debtors()
+
+        # Auto-refresh when Arbitrum modifies arbitrum.db (or its -wal file)
+        self._db_watch_timer = QTimer(self)
+        self._db_watch_timer.setInterval(2500)
+        self._db_watch_timer.timeout.connect(self._check_arbitrum_db_changed)
+        self._db_watch_timer.start()
 
     # ------------------------------------------------------------------ #
     # UI Construction
@@ -277,9 +284,24 @@ class MainWindow(QMainWindow):
         lay.setContentsMargins(16, 16, 16, 16)
         lay.setSpacing(12)
 
+        top = QHBoxLayout()
         lbl = QLabel("1. Должник и дело")
         lbl.setObjectName("columnTitle")
-        lay.addWidget(lbl)
+        top.addWidget(lbl)
+        top.addStretch()
+
+        self.btn_refresh_debtors = QPushButton()
+        self.btn_refresh_debtors.setObjectName("ghostIconBtn")
+        self.btn_refresh_debtors.setFixedSize(26, 26)
+        self.btn_refresh_debtors.setToolTip("Обновить список должников из базы Arbitrum")
+        ic_r = _qicon("fa5s.sync-alt", "#61548B")
+        if ic_r:
+            self.btn_refresh_debtors.setIcon(ic_r)
+        else:
+            self.btn_refresh_debtors.setText("↻")
+        self.btn_refresh_debtors.clicked.connect(lambda: self._reload_debtors())
+        top.addWidget(self.btn_refresh_debtors)
+        lay.addLayout(top)
 
         self.combo_debtor = QComboBox()
         self.combo_debtor.setEditable(False)
@@ -541,9 +563,31 @@ class MainWindow(QMainWindow):
     # Debtors Loading & Selection
     # ------------------------------------------------------------------ #
 
+    def _get_arb_db_mtime(self, db_path: Optional[str]) -> tuple[int, int]:
+        if not db_path:
+            return (0, 0)
+        t_main = 0
+        t_wal = 0
+        try:
+            if os.path.isfile(db_path):
+                t_main = os.stat(db_path).st_mtime_ns
+            wal = db_path + "-wal"
+            if os.path.isfile(wal):
+                t_wal = os.stat(wal).st_mtime_ns
+        except OSError:
+            pass
+        return (t_main, t_wal)
+
+    def _check_arbitrum_db_changed(self) -> None:
+        db_path = self.settings.resolved_arbitrum_db()
+        cur = self._get_arb_db_mtime(db_path)
+        if cur != self._last_arb_mtime and cur != (0, 0):
+            self._reload_debtors()
+
     def _reload_debtors(self, keep_key: str = "") -> None:
         prev_key = keep_key or (self.current_debtor.key if self.current_debtor else "")
         db_path = self.settings.resolved_arbitrum_db()
+        self._last_arb_mtime = self._get_arb_db_mtime(db_path)
         arb_debtors: List[DebtorRecord] = []
         self._db_error = None
 
@@ -604,11 +648,11 @@ class MainWindow(QMainWindow):
         self.lbl_case_no.setText(f"Дело № {d.case_number}" if d.case_number else d.full_name)
         self.val_court.setText(d.court_name or "Не указан")
 
-        self.val_pet_date.setText(d.petition_date or "Не указана (нажмите ✎)")
+        self.val_pet_date.setText(d.petition_date or 'Не указана (нажмите «Изменить данные»)')
         self.val_pet_date.setObjectName("fieldVal" if d.petition_date else "fieldMissing")
         repolish(self.val_pet_date)
 
-        self.val_dec_date.setText(d.decision_date or "Не указана (нажмите ✎)")
+        self.val_dec_date.setText(d.decision_date or 'Не указана (нажмите «Изменить данные»)')
         self.val_dec_date.setObjectName("fieldVal" if d.decision_date else "fieldMissing")
         repolish(self.val_dec_date)
 

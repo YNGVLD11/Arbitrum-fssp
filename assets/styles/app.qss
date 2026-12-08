@@ -391,8 +391,16 @@ QLineEdit:focus, QComboBox:focus, QTextEdit:focus, QPlainTextEdit:focus {
 }
 
 QComboBox::drop-down {
+    subcontrol-origin: padding;
+    subcontrol-position: top right;
     border: none;
-    width: 24px;
+    width: 26px;
+}
+
+QComboBox::down-arrow {
+    image: url("{{arrow_down_icon}}");
+    width: 12px;
+    height: 12px;
 }
 
 QComboBox QAbstractItemView {

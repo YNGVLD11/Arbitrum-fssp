@@ -4,7 +4,7 @@
 
 #define MyAppName "Arbitrum: Приставы"
 #define MyAppShortcutName "Arbitrum Приставы"
-#define MyAppVersion "1.0.1"
+#define MyAppVersion "1.0.2"
 #define MyAppPublisher "YNGVLD11"
 #define MyAppURL "https://github.com/YNGVLD11/Arbitrum-fssp"
 #define MyAppExeName "ArbitrumFSSP.exe"
